@@ -20,9 +20,12 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-  <link rel="stylesheet" href="css/styles.css?v=unique-mockups-v1">
+  <link rel="stylesheet" href="css/styles.css?v=refined-v4">
 </head>
 <body>
+
+  <!-- Top Scroll Reading Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
 
   <!-- ==================== STARTUP PRELOADER & CURTAIN REVEAL (THEVINUVINAN STYLE) ==================== -->
   <div class="splashscreen" id="splashscreen" role="dialog" aria-modal="true" aria-label="Loading Mesanda Sethumika Portfolio">
@@ -109,16 +112,20 @@
       </nav>
 
       <div class="nav-actions">
-        <button id="btn-replay-intro" class="btn btn-secondary btn-sm nav-btn-intro" title="Replay Cinematic Entry Animation" aria-label="Replay intro animation">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align: -1px;"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-          <span>Intro</span>
+        <button id="btn-cmd-palette" class="btn btn-secondary btn-sm nav-btn-cmd" title="Quick Command Palette (Ctrl+K)" aria-label="Open command palette">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <kbd class="cmd-kbd">⌘K</kbd>
         </button>
-        <a href="assets/Mesanda_Sethumika_Resume.pdf" download="Mesanda_Sethumika_Resume.pdf" class="btn btn-primary btn-sm nav-btn-resume" title="Download Official CV (PDF)">
-          Resume (PDF) ↗
-        </a>
-        <a href="https://github.com/mesanda456" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm nav-btn-github" title="GitHub Profile">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: -1px; margin-right: 3px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          <span>GitHub</span>
+        <button id="btn-replay-intro" class="btn btn-secondary btn-sm nav-btn-intro" title="Replay Cinematic Entry Animation" aria-label="Replay intro animation">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="nav-btn-label">Intro</span>
+        </button>
+        <button type="button" id="btn-open-resume" class="btn btn-primary btn-sm nav-btn-resume" title="Preview &amp; Download Official CV (PDF)">
+          Resume ↗
+        </button>
+        <a href="https://github.com/mesanda456" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm nav-btn-github" title="GitHub Profile (@mesanda456)" aria-label="GitHub Profile">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span class="nav-btn-label">GitHub</span>
         </a>
 
         <!-- Mobile / Tablet Hamburger Toggle Button -->
@@ -157,9 +164,12 @@
         </ul>
 
         <div class="mobile-nav-actions">
-          <a href="assets/Mesanda_Sethumika_Resume.pdf" download="Mesanda_Sethumika_Resume.pdf" class="btn btn-primary" style="width: 100%; justify-content: center;">
-            Download Resume (PDF) ↗
-          </a>
+          <button type="button" id="mobile-btn-cmd-palette" class="btn btn-secondary" style="width: 100%; justify-content: center; margin-bottom: 8px;">
+            ⌘ Quick Search &amp; Commands
+          </button>
+          <button type="button" id="mobile-btn-open-resume" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            Preview &amp; Download Resume ↗
+          </button>
           <div style="display: flex; gap: 10px; width: 100%; margin-top: 8px;">
             <a href="https://github.com/mesanda456" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex: 1; justify-content: center; font-size: 0.85rem;">
               GitHub ↗
@@ -191,10 +201,13 @@
           SOFTWARE ENGINEER &bull; DISTRIBUTED SYSTEMS &bull; IOT
         </div>
         <div class="intro-quick-actions">
-          <a href="assets/Mesanda_Sethumika_Resume.pdf" download="Mesanda_Sethumika_Resume.pdf" class="btn btn-primary btn-sm">
-            Download CV (PDF) ↗
+          <button type="button" class="btn btn-primary btn-sm js-open-resume">
+            Preview CV ↗
+          </button>
+          <a href="assets/Mesanda_Sethumika_Resume.pdf" download="Mesanda_Sethumika_Resume.pdf" class="btn btn-secondary btn-sm">
+            Download PDF ↓
           </a>
-          <a href="#overview" class="btn btn-secondary btn-sm">
+          <a href="#about" class="btn btn-secondary btn-sm">
             Profile &amp; Metrics ↓
           </a>
         </div>
@@ -251,7 +264,8 @@
               <div class="portrait-lead-role">Software Engineer &bull; NIBM Undergrad</div>
               <div class="portrait-lead-loc">
                 <span>📍</span>
-                <span>Panadura / Colombo, Sri Lanka (UTC+05:30)</span>
+                <span>Panadura / Colombo, SL</span>
+                <span class="sl-clock-pill" id="live-sl-clock" title="Live Colombo Local Time (UTC+05:30)">--:--</span>
               </div>
             </div>
           </div>
@@ -263,11 +277,11 @@
         <div class="metrics-strip reveal">
           <div class="metrics-grid">
             <div class="metric-item">
-              <span class="metric-number" id="stat-repos">38+</span>
+              <span class="metric-number" id="stat-repos" data-count="38" data-suffix="+">38+</span>
               <span class="metric-label">Public GitHub Repositories</span>
             </div>
             <div class="metric-item">
-              <span class="metric-number">5</span>
+              <span class="metric-number" data-count="5" data-suffix="">5</span>
               <span class="metric-label">Decoupled Microservices Built</span>
             </div>
             <div class="metric-item">
@@ -275,7 +289,7 @@
               <span class="metric-label">Computer Science &amp; AI (NIBM)</span>
             </div>
             <div class="metric-item">
-              <span class="metric-number">100%</span>
+              <span class="metric-number" data-count="100" data-suffix="%">100%</span>
               <span class="metric-label">Active Commit Discipline</span>
             </div>
           </div>
@@ -458,50 +472,191 @@
       <section class="app-design hardware-design" id="hardware">
         <div class="app-design__wrapper">
           <div class="app-design__content blurb reveal">
-            <span class="blurb__tag">Physical Computing &amp; C++</span>
+            <span class="blurb__tag">Physical Computing &amp; C++ &bull; Interactive Lab</span>
             <h2 class="blurb__heading">Smart Lighting Controller</h2>
             <h3>ESP8266 Asynchronous IoT Server</h3>
             <p class="blurb__copy blurb__copy--tight">
-              Embedded firmware running an asynchronous C++ web server to control isolated multi-channel 230V AC relays over local WiFi with zero cloud dependency.
+              Embedded firmware running an asynchronous C++ web server to control isolated multi-channel 230V AC relays over local WiFi with zero cloud dependency. Click lamps, run lighting patterns, or type live serial commands below.
             </p>
 
-            <div class="bench-lamps" style="margin: 20px 0;">
-              <div class="bench-lamp" id="lamp-1">
+            <div class="bench-lamps" style="margin: 20px 0 16px;">
+              <button type="button" class="bench-lamp" id="lamp-1" data-gpio="12" aria-pressed="false" title="Click to toggle GPIO 12 Relay">
                 <div class="lamp-indicator"></div>
-                <div class="lamp-label">GPIO 12 (Octagon)</div>
+                <div class="lamp-label">GPIO 12</div>
+                <div class="lamp-sublabel">Octagon &bull; 5W</div>
+              </button>
+              <button type="button" class="bench-lamp" id="lamp-2" data-gpio="13" aria-pressed="false" title="Click to toggle GPIO 13 Relay">
+                <div class="lamp-indicator"></div>
+                <div class="lamp-label">GPIO 13</div>
+                <div class="lamp-sublabel">Center &bull; 5W</div>
+              </button>
+              <button type="button" class="bench-lamp" id="lamp-3" data-gpio="14" aria-pressed="false" title="Click to toggle GPIO 14 Relay">
+                <div class="lamp-indicator"></div>
+                <div class="lamp-label">GPIO 14</div>
+                <div class="lamp-sublabel">Tassels &bull; 5W</div>
+              </button>
+            </div>
+
+            <div class="bench-controls" style="margin-bottom: 16px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-gpio-12">GPIO 12</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-gpio-13">GPIO 13</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-gpio-14">GPIO 14</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-all-toggle">Toggle All</button>
+            </div>
+
+            <!-- Pattern Sequencer Controls -->
+            <div class="bench-sequencer">
+              <div class="sequencer-header">
+                <span class="sequencer-label">Firmware Pattern State Machine</span>
+                <span class="sequencer-speed-val" id="pattern-speed-label">450 ms</span>
               </div>
-              <div class="bench-lamp" id="lamp-2">
-                <div class="lamp-indicator"></div>
-                <div class="lamp-label">GPIO 13 (Center)</div>
+              <div class="sequencer-modes" role="group" aria-label="Lighting pattern modes">
+                <button type="button" class="pattern-chip active" data-pattern="manual">Manual</button>
+                <button type="button" class="pattern-chip" data-pattern="chase">Vesak Chase</button>
+                <button type="button" class="pattern-chip" data-pattern="wave">Pulse Wave</button>
+                <button type="button" class="pattern-chip" data-pattern="strobe">Strobe</button>
+                <button type="button" class="pattern-chip" data-pattern="alternate">Alternate</button>
               </div>
-              <div class="bench-lamp" id="lamp-3">
-                <div class="lamp-indicator"></div>
-                <div class="lamp-label">GPIO 14 (Tassels)</div>
+              <div class="sequencer-slider-row">
+                <label for="pattern-speed" class="sequencer-slider-label">Clock Interval</label>
+                <input type="range" id="pattern-speed" class="sequencer-range" min="150" max="1100" step="50" value="450">
               </div>
             </div>
 
-            <div class="bench-controls" style="margin-bottom: 24px;">
-              <button class="btn btn-secondary btn-sm" id="btn-gpio-12">Toggle GPIO 12</button>
-              <button class="btn btn-secondary btn-sm" id="btn-gpio-13">Toggle GPIO 13</button>
-              <button class="btn btn-secondary btn-sm" id="btn-gpio-14">Toggle GPIO 14</button>
-              <button class="btn btn-secondary btn-sm" id="btn-all-toggle">Toggle All</button>
+            <div style="margin-top: 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+              <a class="transform-link" href="https://github.com/mesanda456/using-ESP8266-and-relay-module-5W-bulb-patterns" target="_blank" rel="noopener noreferrer">
+                View Firmware on GitHub
+              </a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openProjectModal('vesak-light')">
+                Hardware Spec ↗
+              </button>
             </div>
-
-            <a class="transform-link" href="https://github.com/mesanda456/using-ESP8266-and-relay-module-5W-bulb-patterns" target="_blank" rel="noopener noreferrer">
-              View Firmware on GitHub
-            </a>
           </div>
 
           <div class="app-design__visual-wrap reveal">
-            <div class="bench-card hardware-aperture" style="margin: 0; width: 100%;">
-              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-tertiary); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                <span>Serial Telemetry Console (Baud 115200)</span>
-                <span class="live-dot-green"></span>
+            <div class="bench-card bench-rack hardware-aperture">
+              <div class="bench-rack-topbar">
+                <div class="bench-rack-title">
+                  <span class="live-dot-green"></span>
+                  <span>ESP8266 NodeMCU v3 &bull; 115200 Baud</span>
+                </div>
+                <div class="bench-rack-meta">
+                  <span class="rack-rssi" id="bench-rssi">WiFi -42 dBm</span>
+                  <button type="button" class="rack-clear-btn" id="btn-bench-clear" title="Clear serial console">Clear</button>
+                </div>
               </div>
-              <div class="bench-terminal" id="bench-log">
-                <div>[Firmware v1.2] Booted successfully. Heap: 42120 bytes free.</div>
-                <div>[WiFi] Connected to Home_Mesh. IP: 192.168.1.142</div>
-                <div>[Server] Async HTTP Server listening on port 80.</div>
+
+              <!-- Live Telemetry Metrics Strip -->
+              <div class="bench-telemetry-grid">
+                <div class="bench-kpi">
+                  <span class="bench-kpi-label">AC Load</span>
+                  <span class="bench-kpi-val" id="bench-load">0.0 W</span>
+                </div>
+                <div class="bench-kpi">
+                  <span class="bench-kpi-label">Current</span>
+                  <span class="bench-kpi-val" id="bench-current">0 mA</span>
+                </div>
+                <div class="bench-kpi">
+                  <span class="bench-kpi-label">Free Heap</span>
+                  <span class="bench-kpi-val" id="bench-heap">42.1 KB</span>
+                </div>
+                <div class="bench-kpi">
+                  <span class="bench-kpi-label">Uptime</span>
+                  <span class="bench-kpi-val" id="bench-uptime">00:00:00</span>
+                </div>
+              </div>
+
+              <div class="bench-terminal" id="bench-log" role="log" aria-live="polite">
+                <div>[Firmware v1.4] Booted ESP8266EX @ 80MHz. Heap: 42120 bytes free.</div>
+                <div>[WiFi] Connected to Home_Mesh. Local IP: 192.168.1.142</div>
+                <div>[Server] Async HTTP + WebSocket Server listening on :80</div>
+                <div class="log-accent">[Tip] Type 'help', 'status', 'pattern chase', or 'gpio 12 on' below.</div>
+              </div>
+
+              <!-- Interactive Serial Command Input -->
+              <form class="bench-cli-form" id="bench-cli-form" autocomplete="off">
+                <span class="bench-cli-prompt">esp8266:~$</span>
+                <input type="text" id="bench-cmd-input" class="bench-cli-input" placeholder="Type command (help, status, pattern chase, all on)..." aria-label="ESP8266 serial command input">
+                <button type="submit" class="bench-cli-send">Run</button>
+              </form>
+
+              <div class="bench-cli-hints">
+                <button type="button" class="cli-hint-chip" data-cmd="help">help</button>
+                <button type="button" class="cli-hint-chip" data-cmd="status">status</button>
+                <button type="button" class="cli-hint-chip" data-cmd="pattern chase">pattern chase</button>
+                <button type="button" class="cli-hint-chip" data-cmd="heap">heap</button>
+                <button type="button" class="cli-hint-chip" data-cmd="reboot">reboot</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== UNIQUE INTERACTIVE FEATURE: AUTONOMOUS WARD ROVER SANDBOX ==================== -->
+        <div class="container" id="rover-sandbox" style="margin-top: 64px;">
+          <div class="rover-panel reveal">
+            <div class="rover-header">
+              <div>
+                <div class="rover-eyebrow">
+                  <span class="live-dot-green"></span>
+                  LIVE PLAYABLE ROBOTICS SANDBOX &bull; ULTRASONIC RAYCASTING
+                </div>
+                <h3 class="rover-title">Autonomous Ward Rover Simulator</h3>
+                <p class="rover-subtitle">
+                  Inspired by my Arduino Hospital Medicine Robot — click anywhere on the ward floor to drop or remove obstacles, watch 5-beam ultrasonic sonar reroute in real time, or take the wheel with <strong>WASD / Arrow Keys</strong>.
+                </p>
+              </div>
+              <div class="rover-controls-bar">
+                <div class="rover-mode-group" role="group" aria-label="Rover drive mode">
+                  <button type="button" class="rover-mode-btn active" id="rover-mode-auto">🤖 Auto-Pilot</button>
+                  <button type="button" class="rover-mode-btn" id="rover-mode-manual">🎮 Manual (WASD)</button>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="rover-btn-random" title="Generate new obstacle course">🚧 Shuffle Course</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="rover-btn-clear" title="Clear all obstacles">🧹 Clear</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="rover-btn-sound" title="Toggle Web Audio synth feedback" aria-pressed="false">🔇 Sound: OFF</button>
+              </div>
+            </div>
+
+            <!-- Live Robotics Telemetry Bar -->
+            <div class="rover-telemetry-bar">
+              <div class="rover-stat">
+                <span class="rover-stat-label">Deliveries</span>
+                <span class="rover-stat-val rover-val-emerald" id="rover-score">0</span>
+              </div>
+              <div class="rover-stat">
+                <span class="rover-stat-label">Active Target</span>
+                <span class="rover-stat-val rover-val-coral" id="rover-target">ICU-02</span>
+              </div>
+              <div class="rover-stat">
+                <span class="rover-stat-label">Front Sonar</span>
+                <span class="rover-stat-val" id="rover-sonar">180 cm</span>
+              </div>
+              <div class="rover-stat">
+                <span class="rover-stat-label">Heading</span>
+                <span class="rover-stat-val" id="rover-heading">000°</span>
+              </div>
+              <div class="rover-stat">
+                <span class="rover-stat-label">Obstacles</span>
+                <span class="rover-stat-val" id="rover-obstacles-count">6</span>
+              </div>
+              <div class="rover-stat">
+                <span class="rover-stat-label">Status</span>
+                <span class="rover-stat-val rover-val-cyan" id="rover-status">NAVIGATING</span>
+              </div>
+            </div>
+
+            <!-- Interactive Ward Canvas -->
+            <div class="rover-canvas-wrap">
+              <canvas id="rover-canvas" class="rover-canvas" width="960" height="360" aria-label="Autonomous hospital rover interactive simulation canvas"></canvas>
+              <div class="rover-canvas-hint" id="rover-canvas-hint">Click floor to place/remove obstacle &bull; Click any Ward room to redirect rover</div>
+
+              <!-- On-screen Touch D-Pad (shown in Manual mode) -->
+              <div class="rover-dpad" id="rover-dpad" aria-label="Manual drive controls">
+                <button type="button" class="dpad-btn dpad-up" data-key="ArrowUp" aria-label="Drive forward">▲</button>
+                <div class="dpad-mid">
+                  <button type="button" class="dpad-btn" data-key="ArrowLeft" aria-label="Turn left">◀</button>
+                  <button type="button" class="dpad-btn" data-key="ArrowDown" aria-label="Reverse">▼</button>
+                  <button type="button" class="dpad-btn" data-key="ArrowRight" aria-label="Turn right">▶</button>
+                </div>
               </div>
             </div>
           </div>
@@ -646,6 +801,82 @@
           </div>
         </div>
       </div>
+
+      <!-- Interactive Categorized Stack Matrix (Click any skill to filter matching projects) -->
+      <div class="container">
+        <div class="arsenal-matrix reveal">
+          <div class="arsenal-card">
+            <div class="arsenal-card-head">
+              <span class="arsenal-card-icon">⚙️</span>
+              <div>
+                <h4>Backend &amp; Microservices</h4>
+                <span>Distributed APIs &amp; Persistence</span>
+              </div>
+            </div>
+            <div class="arsenal-tags">
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Spring Boot">Spring Boot 3</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Java">Java 17</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Node.js">Node.js &amp; Express</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="MySQL">MySQL</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Oracle">Oracle DB</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="MongoDB">MongoDB Atlas</button>
+            </div>
+          </div>
+
+          <div class="arsenal-card">
+            <div class="arsenal-card-head">
+              <span class="arsenal-card-icon">📱</span>
+              <div>
+                <h4>Mobile &amp; Frontend</h4>
+                <span>Cross-Platform &amp; Reactive UI</span>
+              </div>
+            </div>
+            <div class="arsenal-tags">
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Flutter">Flutter &amp; Dart</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="React">React 18</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Riverpod">Riverpod</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Android">Native Android</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Canvas">HTML5 Canvas</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Hive">Hive NoSQL</button>
+            </div>
+          </div>
+
+          <div class="arsenal-card">
+            <div class="arsenal-card-head">
+              <span class="arsenal-card-icon">🔌</span>
+              <div>
+                <h4>Embedded IoT &amp; Robotics</h4>
+                <span>Firmware &amp; Hardware Control</span>
+              </div>
+            </div>
+            <div class="arsenal-tags">
+              <button type="button" class="arsenal-skill-pill" data-skill-query="ESP8266">ESP8266 NodeMCU</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="C++">Embedded C++</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Arduino">Arduino Core</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Relay">AC Relay Control</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Ultrasonic">Sensors &amp; RTC</button>
+            </div>
+          </div>
+
+          <div class="arsenal-card">
+            <div class="arsenal-card-head">
+              <span class="arsenal-card-icon">🧠</span>
+              <div>
+                <h4>Applied AI &amp; DevOps</h4>
+                <span>LLMs, Vision &amp; Containers</span>
+              </div>
+            </div>
+            <div class="arsenal-tags">
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Gemini">Google Gemini AI</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Python">Python</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="OpenCV">OpenCV &amp; CNN</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Docker">Docker Compose</button>
+              <button type="button" class="arsenal-skill-pill" data-skill-query="Agile">Agile / Scrum</button>
+            </div>
+          </div>
+        </div>
+        <p class="arsenal-hint">Tip: Click any technology tag above to instantly filter matching engineering builds in Latest Projects.</p>
+      </div>
     </section>
 
     <!-- ==================== SECTION: WORK / LATEST PROJECTS (THEVINUVINAN STYLE) ==================== -->
@@ -656,9 +887,26 @@
 
         <!-- Signature thevinuvinan.com Interactive Featured Projects Slider -->
         <div class="work__slider-container reveal">
+          <div class="work__slider-topbar">
+            <div class="work__slide-meta">
+              <span class="work__slide-counter" id="work-slide-counter">01 / 04</span>
+              <span class="work__slide-hint">Hover to pause &bull; Use arrows or dots</span>
+            </div>
+            <div class="work__slider-arrows">
+              <button type="button" class="work__arrow-btn" id="work-prev" aria-label="Previous featured project" title="Previous project">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="work__arrow-btn" id="work-next" aria-label="Next featured project" title="Next project">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
           <ul class="work__list" id="work-slider-list">
             <!-- Rendered dynamically by initWorkSlider() from PROJECTS_DATA -->
           </ul>
+          <div class="work__progress-track" aria-hidden="true">
+            <div class="work__progress-fill" id="work-progress-fill"></div>
+          </div>
           <ul class="work__navigation" id="work-slider-nav" aria-label="Project Slider Navigation">
             <!-- Interactive slider dots populated dynamically -->
           </ul>
@@ -667,7 +915,17 @@
         <!-- Full Technical Projects Explorer -->
         <div class="projects-explorer-header reveal delay-1" style="margin-top: 65px; text-align: center;">
           <h3 style="font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 8px;">Technical Repository Directory</h3>
-          <p style="color: var(--text-tertiary); font-size: 0.92rem; margin-bottom: 22px;">Filter all 8 engineering codebases by stack or inspect system architecture topologies.</p>
+          <p style="color: var(--text-tertiary); font-size: 0.92rem; margin-bottom: 22px;">Search or filter all 8 engineering codebases by technology stack or inspect full system topologies.</p>
+        </div>
+
+        <!-- Live Search & Count Bar -->
+        <div class="projects-toolbar reveal delay-1">
+          <div class="project-search-box">
+            <svg class="project-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="project-search-input" class="project-search-input" placeholder="Search by technology, architecture, or project name (e.g. Spring Boot, Flutter, ESP8266)..." aria-label="Search projects">
+            <button type="button" id="project-search-clear" class="project-search-clear" aria-label="Clear search" style="display: none;">✕</button>
+          </div>
+          <div class="projects-count-pill" id="projects-count-label">Showing 8 of 8 builds</div>
         </div>
 
         <div class="filter-row reveal delay-1">
@@ -681,6 +939,24 @@
 
         <div class="projects-grid" id="projects-grid">
           <!-- Rendered dynamically by js/projects.js & js/main.js with staggered animations -->
+        </div>
+
+        <!-- Live GitHub Engineering Pulse -->
+        <div class="github-pulse-panel reveal" id="github-pulse-panel">
+          <div class="github-pulse-header">
+            <div class="github-pulse-title-wrap">
+              <span class="live-dot-green"></span>
+              <h3>Live GitHub Engineering Pulse</h3>
+              <span class="github-pulse-handle">@mesanda456</span>
+            </div>
+            <div class="github-pulse-stats">
+              <span class="gh-stat-chip" id="gh-pulse-repos">38+ Public Repos</span>
+              <a href="https://github.com/mesanda456?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">All Repositories ↗</a>
+            </div>
+          </div>
+          <div class="github-pulse-grid" id="github-pulse-grid">
+            <!-- Dynamically synced from GitHub REST API v3 with instant fallback -->
+          </div>
         </div>
       </div>
     </section>
@@ -833,6 +1109,11 @@
             <span class="channel-label">Base</span>
             <span class="channel-val">Panadura / Colombo, Sri Lanka 🇱🇰</span>
           </div>
+
+          <div class="channel-row">
+            <span class="channel-label">Local Time</span>
+            <span class="channel-val" id="contact-sl-clock">UTC+05:30 &bull; Syncing...</span>
+          </div>
         </div>
 
         <div class="contact-card contact-converge-right contact__form-wrap">
@@ -868,32 +1149,93 @@
     </section>
   </main>
 
-  <!-- ==================== MODAL ==================== -->
-  <div class="modal-overlay" id="project-modal" onclick="if(event.target === this) closeProjectModal()">
+  <!-- ==================== PROJECT ARCHITECTURE MODAL ==================== -->
+  <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target === this) closeProjectModal()">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeProjectModal()">&times;</button>
-      
-      <h3 id="modal-title" style="font-size: 1.45rem; margin-bottom: 4px;"></h3>
-      <div id="modal-subtitle" style="font-size: 0.88rem; color: var(--accent-cyan); margin-bottom: 18px;"></div>
+      <button type="button" class="modal-close" aria-label="Close modal" onclick="closeProjectModal()">&times;</button>
+
+      <div class="modal-hero-banner" id="modal-hero-wrap">
+        <img id="modal-hero-img" src="" alt="" class="modal-hero-img">
+        <div class="modal-hero-overlay"></div>
+        <div class="modal-hero-badges">
+          <span class="modal-badge-cat" id="modal-category"></span>
+          <span class="modal-badge-status" id="modal-status"></span>
+        </div>
+      </div>
+
+      <h3 id="modal-title" style="font-size: 1.5rem; margin-bottom: 4px;"></h3>
+      <div id="modal-subtitle" style="font-size: 0.88rem; color: var(--accent-cyan); margin-bottom: 16px;"></div>
 
       <p id="modal-desc" style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 18px;"></p>
 
       <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 8px;">Key Engineering Details</h4>
       <ul id="modal-highlights" style="padding-left: 20px; margin-bottom: 20px;"></ul>
 
-      <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 8px;">Architecture / Component Diagram</h4>
+      <div class="modal-arch-header">
+        <h4 style="font-size: 1rem; font-weight: 700; margin: 0;">Architecture / Component Diagram</h4>
+        <button type="button" class="btn btn-secondary btn-sm modal-copy-arch-btn" id="modal-copy-arch">Copy Diagram</button>
+      </div>
       <pre class="modal-arch" id="modal-arch"></pre>
 
-      <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 8px;">Technologies</h4>
-      <div class="card-skills" id="modal-tags" style="margin-bottom: 26px;"></div>
+      <!-- Linked Microservice / Companion Repositories (shown when present) -->
+      <div id="modal-extra-repos-wrap" style="display: none; margin-bottom: 22px;">
+        <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 10px;">Connected Service Repositories</h4>
+        <div class="modal-extra-repos" id="modal-extra-repos"></div>
+      </div>
 
-      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-top: 20px;">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="modal-github">
-          View Repository ↗
-        </a>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm" id="modal-linkedin">
-          Add Project to LinkedIn ↗
-        </a>
+      <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 8px;">Technologies</h4>
+      <div class="card-skills" id="modal-tags" style="margin-bottom: 24px;"></div>
+
+      <div class="modal-footer-bar">
+        <div class="modal-footer-links">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="modal-github">
+            View Primary Repo ↗
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm" id="modal-linkedin">
+            Add to LinkedIn ↗
+          </a>
+        </div>
+        <div class="modal-footer-nav">
+          <button type="button" class="btn btn-secondary btn-sm" id="modal-prev-btn" title="Previous project">← Prev</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="modal-next-btn" title="Next project">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESUME PREVIEW MODAL ==================== -->
+  <div class="modal-overlay" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-box modal-box-wide">
+      <button type="button" class="modal-close" id="resume-modal-close" aria-label="Close resume preview">&times;</button>
+      <div class="resume-modal-header">
+        <div>
+          <h3 id="resume-modal-title" style="font-size: 1.35rem; margin-bottom: 2px;">Mesanda Sethumika — Official CV</h3>
+          <p style="font-size: 0.84rem; color: var(--text-tertiary);">Software Engineer &bull; BSc (Hons) CS &amp; Applied AI (NIBM)</p>
+        </div>
+        <div class="resume-modal-actions">
+          <a href="assets/Mesanda_Sethumika_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open Full Tab ↗</a>
+          <a href="assets/Mesanda_Sethumika_Resume.pdf" download="Mesanda_Sethumika_Resume.pdf" class="btn btn-primary btn-sm">Download PDF ↓</a>
+        </div>
+      </div>
+      <div class="resume-embed-wrap">
+        <iframe id="resume-iframe" title="Mesanda Sethumika Resume PDF Preview" class="resume-iframe" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COMMAND PALETTE MODAL (Ctrl+K / ⌘K) ==================== -->
+  <div class="cmd-overlay" id="cmd-palette-modal" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command, section, or project name..." autocomplete="off" aria-label="Search commands and projects">
+        <kbd class="cmd-esc-hint">ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Execute</span>
+        <span><kbd>ESC</kbd> Close</span>
       </div>
     </div>
   </div>
@@ -998,7 +1340,14 @@
     </div>
   </aside>
 
-  <script src="js/projects.js?v=unique-mockups-v1"></script>
-  <script src="js/main.js?v=unique-mockups-v1"></script>
+  <!-- Floating Restore Pill when Bottom Ticker is Minimized -->
+  <button type="button" class="running-restore-pill" id="running-restore-pill" aria-label="Expand live status ticker" title="Expand live career ticker">
+    <span class="running-live-pulsar"></span>
+    <span>NOW @ DFAR</span>
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/projects.js?v=refined-v4"></script>
+  <script src="js/main.js?v=refined-v4"></script>
 </body>
 </html>
